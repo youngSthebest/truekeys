@@ -1,26 +1,14 @@
 name: Build TrueKeys ASI
-
-on:
-  workflow_dispatch:
-  push:
-    branches:
-- fix/lmb-v090-asi
-
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: windows-latest
     steps:
-- uses: actions/checkout@v4
-- name: Build truekeys-runtime (ASI)
-  shell: pwsh
-  run: |
-  cargo build --release -p truekeys-runtime --features asi
-  New-Item -ItemType Directory -Force dist | Out-Null
-  $out = Get-ChildItem target\release* | Where-Object { $_.Extension -in '.asi', '.dll' } | Select-Object -First 1
-  if (-not $out) { throw "No .asi or .dll found in target\release" }
-  Copy-Item $out.FullName dist\truekeys.asi
-- name: Upload truekeys.asi
-  uses: actions/upload-artifact@v4
-  with:
-  name: truekeys-asi
-  path: dist/truekeys.asi
+      - uses: actions/checkout@v4
+      - name: Build ASI
+        run: cargo build --release -p truekeys-runtime --features asi
+      - name: Upload ASI
+        uses: actions/upload-artifact@v4
+        with:
+          name: truekeys-asi
+          path: target/release/*.dll
