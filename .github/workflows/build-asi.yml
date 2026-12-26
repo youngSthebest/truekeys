@@ -3,7 +3,8 @@ name: Build TrueKeys ASI
 on:
   workflow_dispatch:
   push:
-    branches: [fix/lmb-v090-asi]
+    branches:
+- fix/lmb-v090-asi
 
 jobs:
   build:
